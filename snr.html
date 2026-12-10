@@ -1556,6 +1556,7 @@
       const result = {
         category: category,
         subcategory: "",
+        categoryImagePath: document.getElementById("categoryImagePath").value.trim(),
         categoryDetails: {}
       };
 
@@ -1822,11 +1823,12 @@
       // ==========================================================
 
       const jsonOutput = {
-        category: categoryData.category,
-        subcategory: categoryData.subcategory,
-        categoryDetails: categoryData.categoryDetails,
-        people: data
-      };
+    category: categoryData.category,
+    subcategory: categoryData.subcategory,
+    categoryImagePath: categoryData.categoryImagePath,
+    categoryDetails: categoryData.categoryDetails,
+    people: data
+};
 
       const jsonString =
         JSON.stringify(
