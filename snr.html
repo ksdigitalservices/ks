@@ -330,6 +330,16 @@
           </select>
         </div>
 
+        <div class="category-row">
+    <div class="category-label">Image Path</div>
+    <input
+        type="text"
+        id="categoryImagePath"
+        value="C:/Users/Administrator/Pictures/1.png"
+        readonly
+    >
+</div>
+
         <div id="seniorCitizenFields" style="display:none;">
 
           <div class="category-row">
@@ -514,6 +524,32 @@
         .replace(/\b\w/g, char => char.toUpperCase());
 
     }
+    function updateCategoryImagePath() {
+
+    const serialNumberInput = document.querySelector(
+        '.person-card input[data-field="serialNumber"]'
+    );
+
+    const imagePathInput = document.getElementById(
+        "categoryImagePath"
+    );
+
+    if (!serialNumberInput || !imagePathInput) return;
+
+    const serialNumber = serialNumberInput.value.trim();
+
+    imagePathInput.value =
+        `C:/Users/Administrator/Pictures/${serialNumber || 1}.png`;
+}
+    document.addEventListener("input", function (event) {
+
+    if (event.target.matches(
+        '.person-card input[data-field="serialNumber"]'
+    )) {
+        updateCategoryImagePath();
+    }
+
+});
 
 
     // ============================================================
@@ -766,6 +802,7 @@
             ) {
 
               updateFileNameFromPerson1();
+              updateCategoryImagePath();
 
             }
 
@@ -803,6 +840,9 @@
             ) {
 
               updateFileNameFromPerson1();
+              updateCategoryImagePath();
+
+              
 
             }
 
@@ -1046,7 +1086,7 @@
             .manuallyEdited;
 
           updateFileNameFromPerson1();
-
+          updateCategoryImagePath();
         }
 
       };
@@ -1151,6 +1191,7 @@
       ) {
 
         updateFileNameFromPerson1();
+        updateCategoryImagePath();
 
       }
 
@@ -1916,6 +1957,7 @@
     // ============================================================
 
     updateFileNameFromPerson1();
+    updateCategoryImagePath();
 
   </script>
 
