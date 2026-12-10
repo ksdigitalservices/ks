@@ -1494,6 +1494,47 @@
     // ============================================================
     // CATEGORY UI / DATA
     // ============================================================
+    // ============================================================
+// SYNCHRONIZE PERSON 1 AGE WITH CATEGORY AGE
+// ============================================================
+
+function syncSeniorCitizenAge(source) {
+
+    const categoryAge = document.getElementById("categoryAge");
+
+    const person1Age = document.querySelector(
+        '.person-card:first-child input[data-field="age"]'
+    );
+
+    if (!categoryAge || !person1Age) return;
+
+    if (source === "category") {
+        person1Age.value = categoryAge.value;
+    }
+    else if (source === "person1") {
+        categoryAge.value = person1Age.value;
+    }
+}
+    // Category Age -> Person 1 Age
+document.getElementById("categoryAge").addEventListener(
+    "input",
+    function () {
+        syncSeniorCitizenAge("category");
+    }
+);
+
+// Person 1 Age -> Category Age
+document.addEventListener("input", function (event) {
+
+    if (
+        event.target.matches(
+            '.person-card:first-child input[data-field="age"]'
+        )
+    ) {
+        syncSeniorCitizenAge("person1");
+    }
+
+});
 
     function updateCategoryFields() {
 
@@ -1951,6 +1992,8 @@ document.getElementById("category").value = "Senior Citizen";
 document.getElementById("seniorSpouse").value = "YES";
 
 updateCategoryFields();
+    // Initial age synchronization
+syncSeniorCitizenAge("category");
 
 
     // ============================================================
