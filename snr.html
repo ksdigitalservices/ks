@@ -1932,13 +1932,20 @@
     // INITIALIZE
     // ============================================================
 
-    sampleData.forEach(
-      person => {
+    // ============================================================
+// INITIALIZE DEFAULT 2 PERSONS
+// ============================================================
 
-        addRow(person);
+// Person 1: Use all default fields and values
+addRow(sampleData[0]);
 
-      }
-    );
+// Person 2: Name, Age, Gender and Aadhaar fields
+addRow({
+    name: "",
+    age: "",
+    gender: "Female",
+    aadhar: ""
+});
 
 
     // ============================================================
