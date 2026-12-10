@@ -541,12 +541,18 @@
     imagePathInput.value =
         `C:/Users/Administrator/Pictures/${serialNumber || 1}.png`;
 }
-    document.addEventListener("input", function (event) {
+ document.addEventListener("input", function (event) {
 
     if (event.target.matches(
         '.person-card input[data-field="serialNumber"]'
     )) {
+
+        // Update Image Path
         updateCategoryImagePath();
+
+        // Update File Name
+        updateFileNameFromPerson1();
+
     }
 
 });
@@ -558,44 +564,25 @@
 
     function updateFileNameFromPerson1() {
 
-      const firstPerson =
-        document.querySelector(".person-card");
+    const firstPerson = document.querySelector(".person-card");
 
-      const fileNameInput =
-        document.getElementById("fileName");
+    const fileNameInput = document.getElementById("fileName");
 
+    if (!firstPerson || !fileNameInput) return;
 
-      if (!firstPerson || !fileNameInput) {
-        return;
-      }
+    const serialNumberInput = firstPerson.querySelector(
+        'input[data-field="serialNumber"]'
+    );
 
+    if (!serialNumberInput) return;
 
-      const nameInput =
-        firstPerson.querySelector(
-          'input[data-field="name"]'
-        );
+    // Automatically use SerialNumber as File Name
+    if (!fileNameInput.dataset.manuallyEdited) {
 
-
-      if (!nameInput) {
-        return;
-      }
-
-
-      /*
-       * Automatically update the filename only
-       * until the user manually edits it.
-       */
-
-      if (
-        !fileNameInput.dataset.manuallyEdited
-      ) {
-
-        fileNameInput.value =
-          nameInput.value.trim();
-
-      }
+        fileNameInput.value = serialNumberInput.value.trim();
 
     }
+}
 
 
     // ============================================================
