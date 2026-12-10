@@ -324,7 +324,7 @@
           <div class="category-label">Category</div>
           <select id="category">
             <option value="">Select</option>
-            <option value="Senior Citizen">Senior Citizen</option>
+            <option value="Senior Citizen" selected>Senior Citizen</option>
             <option value="Medical Cases">Medical Cases</option>
             <option value="Differently Abled">Differently Abled</option>
           </select>
@@ -351,7 +351,7 @@
             <div class="category-label">Accompany with the Spouse</div>
             <select id="seniorSpouse">
               <option value="">Select</option>
-              <option value="YES">YES</option>
+              <option value="YES" selected>YES</option>
               <option value="NO">NO</option>
             </select>
           </div>
@@ -1946,6 +1946,11 @@ addRow({
     gender: "Female",
     aadhar: ""
 });
+    // Initialize default category and display its fields
+document.getElementById("category").value = "Senior Citizen";
+document.getElementById("seniorSpouse").value = "YES";
+
+updateCategoryFields();
 
 
     // ============================================================
