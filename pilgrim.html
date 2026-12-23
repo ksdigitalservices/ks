@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Special Entry Darshan – Pilgrim Details</title>
+<style>
+:root{--navy:#233443;--purple:#663399;--line:#aeb7bf;--bg:#f2f1f6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:"Open Sans",Arial,sans-serif;color:var(--navy)}
+header{background:linear-gradient(110deg,#4c176d,#7c067e);color:#fff;padding:22px max(24px,calc((100% - 1180px)/2));}
+.brand{font-size:22px;font-weight:700}.tag{font-size:13px;margin-top:5px}
+main{max-width:1180px;margin:28px auto;padding:0 18px}
+h1{font-size:24px;margin:0 0 20px}
+.card{background:#fff;border-radius:18px;padding:24px;margin:18px 0;box-shadow:0 4px 16px #00000016}
+.card-title{font-weight:700;font-size:16px;margin-bottom:22px}
+.summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.summary label{display:block;color:#68747d;font-size:13px}.summary strong{display:block;margin-top:7px;font-size:16px}
+.pilgrim{border:1px solid #e1e5e8;border-radius:12px;padding:16px;margin:14px 0}
+.pilgrim-head{font-weight:700;color:var(--purple);margin-bottom:12px}
+.fields{display:grid;grid-template-columns:2fr .8fr 1.1fr 1.4fr 1.5fr;gap:16px}
+.field label{display:block;font-size:12px;color:#65717a;margin-bottom:6px}
+.field input,.field select{width:100%;border:0;border-bottom:2px solid #aeb7bf;padding:10px 4px;font:600 15px Arial;background:transparent;color:var(--navy);outline:none;border-radius:0}
+.field input:focus,.field select:focus{border-color:var(--purple)}
+.general{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.actions{display:flex;justify-content:flex-end;gap:12px;margin-top:28px}
+button{border:0;border-radius:7px;padding:12px 24px;font-weight:700;font-size:14px;cursor:pointer}
+.secondary{background:#eee;color:#333}.primary{background:var(--purple);color:#fff}
+.note{font-size:12px;color:#6d7880;margin-top:12px}
+@media(max-width:850px){.fields{grid-template-columns:repeat(2,minmax(0,1fr))}.summary{grid-template-columns:repeat(2,1fr)}.general{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){main{padding:0 12px}.card{padding:16px}.fields,.general{grid-template-columns:1fr}.summary{grid-template-columns:repeat(2,1fr)}header{padding:18px}.actions button{flex:1}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">Tirumala Tirupati Devasthanams</div>
+  <div class="tag">Om Namo Venkatesaya · Special Entry Darshan</div>
+</header>
+<main>
+  <h1>Special Entry Darshan Availability</h1>
+  <section class="card">
+    <div class="card-title">Darshan Details</div>
+    <div class="summary">
+      <div><label>Darshan Date</label><strong><input aria-label="Darshan date" type="text" value="30/12/2026"></strong></div>
+      <div><label>Darshan Slot</label><strong><input aria-label="Darshan slot" type="text" value="8:00 AM"></strong></div>
+      <div><label>No. of Tickets</label><strong id="ticketCount">6</strong></div>
+      <div><label>Total Cost</label><strong id="totalCost">₹1,800</strong></div>
+    </div>
+    <div class="note">Ticket count and total cost are set for 6 pilgrims at ₹300 per ticket.</div>
+  </section>
+
+  <section class="card">
+    <div class="card-title">Pilgrim Details (6 Pilgrims)</div>
+    <div id="pilgrims"></div>
+  </section>
+
+  <section class="card">
+    <div class="card-title">General Details</div>
+    <div class="general">
+      <div class="field"><label for="email">Email *</label><input id="email" type="email" required placeholder="Enter email address"></div>
+      <div class="field"><label for="city">City *</label><input id="city" required value="Hyderabad"></div>
+      <div class="field"><label for="state">State *</label><input id="state" required value="Telangana"></div>
+      <div class="field"><label for="country">Country *</label><input id="country" required value="India"></div>
+      <div class="field"><label for="pincode">Pincode *</label><input id="pincode" inputmode="numeric" maxlength="6" required value="500040"></div>
+    </div>
+    <div class="actions">
+      <button class="secondary" type="button" onclick="window.print()">Print</button>
+      <button class="primary" type="button" onclick="validateForm()">Continue</button>
+    </div>
+  </section>
+</main>
+<script>
+const host = document.getElementById('pilgrims');
+for(let i=1;i<=6;i++){
+  const section=document.createElement('section');
+  section.className='pilgrim';
+  section.innerHTML=`
+    <div class="pilgrim-head">Pilgrim ${i}</div>
+    <div class="fields">
+      <div class="field"><label for="name${i}">Name *</label><input id="name${i}" name="name${i}" maxlength="80" required placeholder="Full name"></div>
+      <div class="field"><label for="age${i}">Age *</label><input id="age${i}" name="age${i}" type="number" min="1" max="120" required placeholder="Age"></div>
+      <div class="field"><label for="gender${i}">Gender *</label><select id="gender${i}" name="gender${i}" required><option value="">Select</option><option>Male</option><option>Female</option><option>Other</option></select></div>
+      <div class="field"><label for="proof${i}">Photo ID Proof *</label><select id="proof${i}" name="proof${i}" required><option value="">Select ID</option><option>Aadhaar Card</option><option>Passport</option><option>Voter ID</option><option>Driving Licence</option><option>Other</option></select></div>
+      <div class="field"><label for="proofno${i}">Photo ID Number *</label><input id="proofno${i}" name="proofno${i}" maxlength="20" required placeholder="ID number"></div>
+    </div>`;
+  host.appendChild(section);
+}
+function validateForm(){
+  const formFields=[...document.querySelectorAll('input[required],select[required]')];
+  const missing=formFields.find(el=>!el.value.trim());
+  if(missing){missing.focus();alert('Please complete all required fields.');return;}
+  alert('All six pilgrim details and general details are filled. This sample page does not submit data to TTD.');
+}
+</script>
+</body>
+</html>
