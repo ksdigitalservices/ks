@@ -41,5 +41,5 @@ for(let i=0;i<6;i++){
  <div class="field"><label>Photo Id Number *</label><input class="floating-input" label="Photo Id Number" required maxlength="12" autocomplete="off" id="${i}" type="text" value="" name="idProofNumber"></div>
  </div>`;host.appendChild(s);
 }
-function validateForm(){const a=[...document.querySelectorAll('[required]')].find(x=>!x.value.trim());if(a){a.focus();alert('Please complete all required fields.');return;}alert('All six pilgrim details are filled. This sample does not submit data to TTD.');}
+function validateForm(){const a=[...document.querySelectorAll('[required]')].find(x=>!x.value.trim());if(a){a.focus();alert('Please complete all required fields.');return;}}
 </script></body></html>
