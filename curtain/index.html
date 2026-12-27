@@ -35,7 +35,7 @@
             <p class="opening-text">
                 Booking opens at
                 <strong id="openingTime">
-                    8:00:15 AM
+                    8:00:15 PM
                 </strong>
                 <span>Local system time</span>
             </p>
@@ -65,12 +65,8 @@
         openingTimeElement.textContent = getOpeningTimeText();
 
         function updateCountdown() {
-            // Once opening time is reached, send visitors to the booking page.
-            if (isBookingOpen()) {
-                window.location.replace("../booking/");
-                return;
-            }
-
+            // The curtain page always remains on /curtain/, even after opening.
+            // Only direct access to /booking/ is controlled by booking/index.html.
             const target = getNextOpeningDate();
             const now = getLocalNow();
             const remainingMs = Math.max(0, target.getTime() - now.getTime());
