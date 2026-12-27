@@ -2,7 +2,7 @@
  * Daily booking schedule configuration.
  * The schedule follows each visitor's local device clock and timezone.
  */
-const OPEN_HOUR = 8;
+const OPEN_HOUR = 20;
 const OPEN_MINUTE = 0;
 const OPEN_SECOND = 15;
 
@@ -39,7 +39,7 @@ function getNextOpeningDate() {
     return tomorrow;
 }
 
-/* Booking opens at 08:00:15 according to the local system clock. */
+/* Booking opens at 20:00:15 according to the local system clock. */
 function isBookingOpen() {
     return getLocalNow().getTime() >= getOpeningDateForToday().getTime();
 }
