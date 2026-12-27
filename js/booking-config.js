@@ -1,7 +1,7 @@
 /*
  * Daily booking schedule configuration.
  * The schedule follows each visitor's local device clock and timezone.
- */
+ */ 
 const OPEN_HOUR = 20;
 const OPEN_MINUTE = 0;
 const OPEN_SECOND = 15;
