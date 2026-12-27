@@ -37,7 +37,7 @@
                 <strong id="openingTime">
                     8:00:15 AM
                 </strong>
-                <span>IST</span>
+                <span>Local system time</span>
             </p>
 
             <div
@@ -49,7 +49,7 @@
             </div>
 
             <p class="timezone">
-                India Standard Time (IST)
+                Visitor device local time
             </p>
 
         </section>
@@ -72,7 +72,7 @@
             }
 
             const target = getNextOpeningDate();
-            const now = getIndiaNowAsUTC();
+            const now = getLocalNow();
             const remainingMs = Math.max(0, target.getTime() - now.getTime());
             const totalSeconds = Math.floor(remainingMs / 1000);
 
