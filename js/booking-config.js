@@ -1,56 +1,33 @@
 /*
  * Daily booking schedule configuration.
- * Timezone is fixed to India Standard Time.
+ * The schedule follows each visitor's local device clock and timezone.
  */
 const OPEN_HOUR = 8;
 const OPEN_MINUTE = 0;
 const OPEN_SECOND = 15;
-const TIME_ZONE = "Asia/Kolkata";
 
-/* Current wall-clock components in Asia/Kolkata. */
-function getIndiaDateParts() {
-    const formatter = new Intl.DateTimeFormat("en-US", {
-        timeZone: TIME_ZONE,
-        year: "numeric",
-        month: "2-digit",
-        day: "2-digit",
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit",
-        hourCycle: "h23"
-    });
-
-    const result = {};
-    for (const part of formatter.formatToParts(new Date())) {
-        if (part.type !== "literal") result[part.type] = Number(part.value);
-    }
-    return result;
+/* Current local system time. */
+function getLocalNow() {
+    return new Date();
 }
 
-/*
- * Convert India wall-clock time into a UTC-based representation.
- * Both "now" and the target use this same representation, so
- * the visitor's device timezone does not affect the countdown.
- */
-function getIndiaNowAsUTC() {
-    const p = getIndiaDateParts();
-    return new Date(Date.UTC(
-        p.year, p.month - 1, p.day,
-        p.hour, p.minute, p.second
-    ));
-}
-
+/* Today's opening time in the visitor's local timezone. */
 function getOpeningDateForToday() {
-    const p = getIndiaDateParts();
-    return new Date(Date.UTC(
-        p.year, p.month - 1, p.day,
-        OPEN_HOUR, OPEN_MINUTE, OPEN_SECOND
-    ));
+    const now = getLocalNow();
+    return new Date(
+        now.getFullYear(),
+        now.getMonth(),
+        now.getDate(),
+        OPEN_HOUR,
+        OPEN_MINUTE,
+        OPEN_SECOND,
+        0
+    );
 }
 
-/* Return the opening target for today, or tomorrow if today's time passed. */
+/* Return today's opening target, or tomorrow if today's time passed. */
 function getNextOpeningDate() {
-    const now = getIndiaNowAsUTC();
+    const now = getLocalNow();
     const todayOpening = getOpeningDateForToday();
 
     if (now.getTime() < todayOpening.getTime()) {
@@ -58,25 +35,22 @@ function getNextOpeningDate() {
     }
 
     const tomorrow = new Date(todayOpening);
-    tomorrow.setUTCDate(tomorrow.getUTCDate() + 1);
+    tomorrow.setDate(tomorrow.getDate() + 1);
     return tomorrow;
 }
 
-/* True from 08:00:15 IST until midnight each day. */
+/* Booking opens at 08:00:15 according to the local system clock. */
 function isBookingOpen() {
-    return getIndiaNowAsUTC().getTime() >= getOpeningDateForToday().getTime();
+    return getLocalNow().getTime() >= getOpeningDateForToday().getTime();
 }
 
+/* Display the configured opening time in the local system's format. */
 function getOpeningTimeText() {
-    const configuredTime = new Date(Date.UTC(
-        2000, 0, 1, OPEN_HOUR, OPEN_MINUTE, OPEN_SECOND
-    ));
-
-    return new Intl.DateTimeFormat("en-US", {
-        timeZone: TIME_ZONE,
+    const configuredTime = new Date(2000, 0, 1, OPEN_HOUR, OPEN_MINUTE, OPEN_SECOND);
+    return configuredTime.toLocaleTimeString(undefined, {
         hour: "numeric",
         minute: "2-digit",
         second: "2-digit",
         hour12: true
-    }).format(configuredTime);
+    });
 }
