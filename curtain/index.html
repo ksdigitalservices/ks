@@ -65,8 +65,13 @@
         openingTimeElement.textContent = getOpeningTimeText();
 
         function updateCountdown() {
-            // The curtain page always remains on /curtain/, even after opening.
-            // Only direct access to /booking/ is controlled by booking/index.html.
+            // Keep this page on /curtain/ even after the opening time.
+            // Access to /booking/ is controlled separately by booking/index.html.
+            if (isBookingOpen()) {
+                countdownElement.textContent = "Booking time reached";
+                return;
+            }
+
             const target = getNextOpeningDate();
             const now = getLocalNow();
             const remainingMs = Math.max(0, target.getTime() - now.getTime());
