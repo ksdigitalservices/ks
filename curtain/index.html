@@ -35,7 +35,7 @@
             <p class="opening-text">
                 Booking opens at
                 <strong id="openingTime">
-                    22:10 PM
+                    8:00:15 AM
                 </strong>
                 <span>IST</span>
             </p>
@@ -57,110 +57,38 @@
     </main>
 
 
-   <script>
-    const openingTimeElement =
-        document.getElementById("openingTime");
+    <script>
+        const openingTimeElement = document.getElementById("openingTime");
+        const countdownElement = document.getElementById("countdown");
 
-    const countdownElement =
-        document.getElementById("countdown");
+        // Always display the shared configuration's current opening time.
+        openingTimeElement.textContent = getOpeningTimeText();
 
+        function updateCountdown() {
+            // Once opening time is reached, send visitors to the booking page.
+            if (isBookingOpen()) {
+                window.location.replace("../booking/");
+                return;
+            }
 
-    /*
-     * Display the configured opening time.
-     */
-    openingTimeElement.textContent =
-        getOpeningTimeText();
+            const target = getNextOpeningDate();
+            const now = getIndiaNowAsUTC();
+            const remainingMs = Math.max(0, target.getTime() - now.getTime());
+            const totalSeconds = Math.floor(remainingMs / 1000);
 
-
-    function updateCountdown() {
-
-        /*
-         * Get the next opening time.
-         */
-        const target = getNextOpeningDate();
-
-
-        /*
-         * Get current India time.
-         */
-        const now = getIndiaNowAsUTC();
-
-
-        /*
-         * Difference in milliseconds.
-         */
-        const difference =
-            target.getTime() - now.getTime();
-
-
-        /*
-         * Once the configured opening time is reached,
-         * DO NOT redirect anywhere.
-         *
-         * Keep the visitor on the curtain page.
-         */
-        if (difference <= 0) {
+            const hours = Math.floor(totalSeconds / 3600);
+            const minutes = Math.floor((totalSeconds % 3600) / 60);
+            const seconds = totalSeconds % 60;
 
             countdownElement.textContent =
-                "00h 00m 00s";
-
-            return;
+                String(hours).padStart(2, "0") + "h " +
+                String(minutes).padStart(2, "0") + "m " +
+                String(seconds).padStart(2, "0") + "s";
         }
 
-
-        /*
-         * Convert milliseconds into seconds.
-         */
-        const totalSeconds =
-            Math.max(
-                0,
-                Math.floor(difference / 1000)
-            );
-
-
-        const hours =
-            Math.floor(totalSeconds / 3600);
-
-        const minutes =
-            Math.floor(
-                (totalSeconds % 3600) / 60
-            );
-
-        const seconds =
-            totalSeconds % 60;
-
-
-        /*
-         * Format with leading zeroes.
-         */
-        const formattedHours =
-            String(hours).padStart(2, "0");
-
-        const formattedMinutes =
-            String(minutes).padStart(2, "0");
-
-        const formattedSeconds =
-            String(seconds).padStart(2, "0");
-
-
-        countdownElement.textContent =
-            `${formattedHours}h ` +
-            `${formattedMinutes}m ` +
-            `${formattedSeconds}s`;
-    }
-
-
-    /*
-     * Update immediately.
-     */
-    updateCountdown();
-
-
-    /*
-     * Update every second.
-     */
-    setInterval(updateCountdown, 1000);
-</script>
+        updateCountdown();
+        setInterval(updateCountdown, 250);
+    </script>
 
 </body>
 </html>
