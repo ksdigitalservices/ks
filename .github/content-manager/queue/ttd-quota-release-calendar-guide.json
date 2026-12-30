@@ -1,0 +1,76 @@
+{
+  "slug": "ttd-quota-release-calendar-guide",
+  "priority": 10,
+  "category": "TTD",
+  "title": "How to Read TTD Quota Release Dates & Darshan Slots | KS Digital Services",
+  "h1": "How to read a TTD quota release schedule",
+  "description": "Understand TTD announcement dates, travel months, release windows and electronic dip deadlines before booking darshan, seva or accommodation officially.",
+  "lead": "A TTD announcement can contain several dates for different services. Learn to turn an official notice into your family’s own preparation calendar without confusing booking dates with travel dates.",
+  "search_intent": "understanding TTD quota calendar release windows and e-dip dates",
+  "sections": [
+    {
+      "heading": "Write down the four different dates",
+      "paragraphs": [
+        "Begin with the announcement publication date. It tells you when the notice was issued, not when tickets become available. Next identify the month of the actual pilgrimage or accommodation quota. Then record the opening date and time for the exact category you need. Finally, if the notice describes registration, selection or payment windows, record each closing time separately.",
+        "For example, an official March 2027 quota announcement was issued in December 2026. The travel month and booking release month were different. This historical example is not a live availability notice: check the newest official announcement before planning any future visit."
+      ]
+    },
+    {
+      "heading": "Make a small family schedule",
+      "paragraphs": [
+        "Use a single sheet or note on your phone with the service name, intended travel month, exact opening time, any deadline and the official announcement link. Keep a separate row for accommodation so you do not mistakenly assume that a darshan booking includes a room."
+      ],
+      "bullets": [
+        "Check that all travelers meet the category's current requirements before entering details.",
+        "Set a personal reminder using the release window from the notice, not a date forwarded in a message.",
+        "If registration and payment are separate, use separate reminders and confirm whether selection is required.",
+        "Write a backup travel date, but avoid non-refundable arrangements until the relevant booking is confirmed."
+      ]
+    },
+    {
+      "heading": "Check whether an announcement has changed",
+      "paragraphs": [
+        "Open the TTD official news website and search for the quota month and service. Compare the announcement with the current booking portal. The portal is where you must check actual availability; an older notice may still appear in search results even after a release is over.",
+        "If a screenshot or social media post conflicts with the latest official information, use official channels. Do not treat a payment screenshot or a promise from an unofficial account as a confirmed allotment."
+      ]
+    },
+    {
+      "heading": "After the release",
+      "paragraphs": [
+        "Check your own official booking account, save the confirmation and review the reporting instructions. When a payment or selection status is unclear, keep the reference number and follow official support instructions instead of sending money again through a separate link."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "TTD official news and announcements",
+      "url": "https://news.tirumala.org/"
+    },
+    {
+      "label": "TTD official March 2027 quota notice (historical example)",
+      "url": "https://news.tirumala.org/march-2027-darshan-and-accommodation-quota-details-_-%E0%B0%AE%E0%B0%BE%E0%B0%B0%E0%B1%8D%E0%B0%9A%E0%B0%BF-%E0%B0%A8%E0%B1%86%E0%B0%B2-%E0%B0%A6%E0%B0%B0%E0%B1%8D%E0%B0%B6%E0%B0%A8-%E0%B0%AE%E0%B0%B0/"
+    },
+    {
+      "label": "Official TTD booking portal",
+      "url": "https://ttdevasthanams.ap.gov.in/"
+    },
+    {
+      "label": "TTD advisory: use only official channels for bookings",
+      "url": "https://news.tirumala.org/use-only-the-official-ttd-website-for-ticket-and-accommodation-bookings-_-%E0%B0%9F%E0%B0%BF%E0%B0%95%E0%B1%86%E0%B0%9F%E0%B1%8D%E0%B0%B2%E0%B1%81-%E0%B0%B5%E0%B0%B8%E0%B0%A4%E0%B0%BF-%E0%B0%AC/"
+    }
+  ],
+  "related": [
+    {
+      "label": "Browse the internet center and service directory",
+      "url": "/services"
+    },
+    {
+      "label": "KS Digital Services homepage",
+      "url": "/"
+    }
+  ],
+  "telugu": "టీటీడీ విడుదల ప్రకటనలో దర్శనం నెల, బుకింగ్ ప్రారంభ తేదీ, రిజిస్ట్రేషన్ గడువు, చెల్లింపు గడువు వేర్వేరుగా ఉండవచ్చు. తాజా అధికారిక ప్రకటనను చూసి మీ క్యాలెండర్‌లో నమోదు చేసుకోండి. అధికారిక పోర్టల్‌లోనే బుకింగ్ చేయండి.",
+  "state": "ready",
+  "reviewed_on": "2026-12-30",
+  "review_by": "2027-01-18"
+}
