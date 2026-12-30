@@ -1,0 +1,68 @@
+{
+  "slug": "masked-aadhaar-vs-e-aadhaar-guide",
+  "priority": 40,
+  "category": "Internet center",
+  "title": "Masked Aadhaar vs e-Aadhaar: Safe Document Sharing Guide | KS Digital Services",
+  "h1": "Masked Aadhaar and e-Aadhaar: what is the difference?",
+  "description": "Learn the difference between e-Aadhaar and masked Aadhaar, when to check the recipient's requirements, and how to protect identity information.",
+  "lead": "If you need to provide proof of identity, check what the recipient actually requires before downloading or sharing Aadhaar. The right version depends on the service and its official instructions.",
+  "search_intent": "masked Aadhaar versus e-Aadhaar privacy and acceptance checklist",
+  "sections": [
+    {
+      "heading": "Understand the two document options",
+      "paragraphs": [
+        "UIDAI describes e-Aadhaar as a digitally signed, password-protected electronic copy of Aadhaar. Masked Aadhaar is an option in e-Aadhaar that hides the first eight digits of the Aadhaar number and displays only its last four digits. This limits the number that is visible in the shared document.",
+        "A masked version is useful when a recipient's process allows it and does not need the full number. Do not assume that every application accepts the same version. Check the genuine service provider's official requirements before sending a document."
+      ]
+    },
+    {
+      "heading": "Decide what the application really needs",
+      "paragraphs": [
+        "If a form asks for proof of address or identity, read the specific document options and whether masked Aadhaar is accepted. If you have another permitted document that is less sensitive, consider using that instead. Only upload what is required for that particular service."
+      ],
+      "bullets": [
+        "Verify the recipient and the form's official domain before sending identification.",
+        "Use masked Aadhaar when the rules permit it and the full identifier is unnecessary.",
+        "Never post unredacted identification in social media comments or public groups.",
+        "When a recipient requests additional information, confirm why it is needed through the appropriate official channel."
+      ]
+    },
+    {
+      "heading": "Download and handle the document safely",
+      "paragraphs": [
+        "Use official UIDAI online services for e-Aadhaar and follow the download and authentication instructions shown there. Keep authentication codes private. If you use a shared computer at an internet center, sign out of the service after downloading and remove local copies that are no longer needed. Keep your own copy in a secure location.",
+        "Before printing, check the version, page clarity and whether it contains the details the recipient requires. A printout should correspond to the approved document; changing identifying information to try to meet a requirement is not appropriate."
+      ]
+    },
+    {
+      "heading": "Ask about requirements rather than sending details first",
+      "paragraphs": [
+        "If you are unsure which version to bring to a center, start by asking about the service name and the official document checklist. Avoid sharing your full Aadhaar, login details, document password or OTP in a casual enquiry. Only provide necessary data through the relevant authorized process."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "UIDAI Aadhaar online services and e-Aadhaar FAQ",
+      "url": "https://www.uidai.gov.in/en/aadhaar-online-services"
+    },
+    {
+      "label": "UIDAI My Aadhaar",
+      "url": "https://uidai.gov.in/en/my-aadhaar"
+    }
+  ],
+  "related": [
+    {
+      "label": "Local Aadhaar document assistance",
+      "url": "/aadhaar-card-download-moula-ali"
+    },
+    {
+      "label": "Browse internet center services",
+      "url": "/services"
+    }
+  ],
+  "telugu": "మాస్క్డ్ ఆధార్‌లో మొదటి ఎనిమిది అంకెలు కనిపించవు. సంబంధిత సేవ మాస్క్డ్ ఆధార్‌ను అంగీకరిస్తుందో అధికారిక నిబంధనల ద్వారా తెలుసుకోండి. OTP, పాస్‌వర్డ్ లేదా అవసరం లేని వ్యక్తిగత పత్రాలు ఎవరితోనూ పంచుకోవద్దు.",
+  "state": "ready",
+  "reviewed_on": "2026-12-30",
+  "review_by": "2027-01-18"
+}

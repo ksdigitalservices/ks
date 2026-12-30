@@ -1,0 +1,155 @@
+name: Daily content candidate
+
+on:
+  schedule:
+    # 01:45 UTC = 07:15 Asia/Kolkata. Change cron and TZ together if needed.
+    - cron: '45 1 * * *'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/daily-content.yml'
+      - '.github/content-manager/publish.py'
+      - '.github/content-manager/test_publish.py'
+      - '.github/content-manager/article.html'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Render and validate only (do not create a branch)'
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: ks-daily-content
+  cancel-in-progress: false
+
+jobs:
+  candidate:
+    if: github.repository == 'ksdigitalservices/ks' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      TZ: Asia/Kolkata
+    steps:
+      - name: Checkout latest main
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Confirm repository state
+        run: |
+          set -euo pipefail
+          echo "REPORT=$RUNNER_TEMP/ks-daily-report.json" >> "$GITHUB_ENV"
+          test "$(git branch --show-current)" = main
+          git fetch origin main
+          git merge --ff-only origin/main
+          test -z "$(git status --porcelain)"
+          echo "Base commit: $(git rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
+      - name: Run content manager tests
+        run: python3 -B -m unittest discover -s .github/content-manager -p 'test_*.py' -v
+      - name: Render and validate one reviewed guide
+        run: |
+          set -euo pipefail
+          python3 -B .github/content-manager/publish.py --report "$REPORT" --probe-sources
+          python3 - "$REPORT" >> "$GITHUB_STEP_SUMMARY" <<'PY'
+          import json, sys
+          r=json.load(open(sys.argv[1]))
+          print("## Daily content report")
+          print(f"- Date: {r['date']}")
+          print(f"- Status: {r['status']}")
+          if r['status'] == 'candidate':
+              print(f"- New page: {r['title']}")
+              print(f"- Intended public URL: {r['url']}")
+              print(f"- Search intent: {r['search_intent']}")
+              print("- Existing pages improved: guides.html (navigation), sitemap.xml")
+              print("- SEO: unique title, description, H1/H2, canonical, Article JSON-LD, official sources, internal links")
+              print("- Files: " + ", ".join(r['files']))
+              print("- Technical checks: generator validation and unit tests passed; Jekyll clean routes checked; actual build follows")
+              print("- Deployment: pending independent review and merge")
+          else:
+              print("- No fresh reviewed article is ready; no commit created.")
+          PY
+      - name: Review diff and scope
+        id: scope
+        run: |
+          set -euo pipefail
+          python3 - "$REPORT" <<'PY'
+          import json, subprocess, sys
+          from pathlib import Path
+          r=json.load(open(sys.argv[1]))
+          actual=subprocess.check_output(["git","status","--porcelain","-uall"],text=True).splitlines()
+          paths={line[3:] for line in actual}
+          if paths!=set(r["files"]):
+              raise SystemExit(f"Unexpected changed paths: {paths ^ set(r['files'])}")
+          if r["status"]=="candidate":
+              subprocess.run(["git","add","--",*r["files"]],check=True)
+              subprocess.run(["git","diff","--cached","--check"],check=True)
+              subprocess.run(["git","diff","--cached","--stat"],check=True)
+              assert subprocess.check_output(["git","diff","--cached","--name-only"],text=True).splitlines()
+          PY
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            echo "Diff reviewed: allowed four files only; no whitespace errors." >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Build GitHub Pages site
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: .
+          destination: ./_site
+      - name: Confirm generated Jekyll permalink
+        if: steps.scope.outputs.changed == 'true'
+        run: |
+          set -euo pipefail
+          slug="$(python3 -c 'import json,os; print(json.load(open(os.environ["REPORT"]))["slug"])')"
+          test -f "_site/$slug" || test -f "_site/$slug.html" || test -f "_site/$slug/index.html"
+      - name: Create a review branch and pull request
+        if: steps.scope.outputs.changed == 'true' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.dry_run == false))
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          slug="$(python3 -c 'import json,os; print(json.load(open(os.environ["REPORT"]))["slug"])')"
+          [[ "$slug" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]]
+          branch="daily-content/$slug"
+          git fetch origin main
+          if [ "$(git rev-parse origin/main)" != "$(git rev-parse HEAD)" ]; then
+            echo "main changed during generation; stopping without pushing" >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          if git ls-remote --exit-code --heads origin "$branch" > /dev/null; then
+            echo "Candidate branch already exists: $branch; no duplicate commit." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          else
+            status=$?
+            test "$status" = 2
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git commit -m "Prepare reviewed guide: $slug"
+          git push origin "HEAD:refs/heads/$branch"
+          echo "Candidate branch: $branch" >> "$GITHUB_STEP_SUMMARY"
+          echo "Candidate commit: $(git rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
+          if pr=$(gh pr create --base main --head "$branch" --title "Daily guide: $slug" --body "Generated from a researched, reviewed queue entry. Scope, metadata, sitemap, local links and unit tests validated. Independent review is required before merge."); then
+            echo "Review PR: $pr" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "::warning::PR creation unavailable; branch saved for independent reviewer to open a PR."
+            echo "PR creation unavailable; candidate branch saved. Reviewer must open PR." >> "$GITHUB_STEP_SUMMARY"
+          fi
+          echo "Deployment pending. This workflow intentionally does not push main or change Pages settings." >> "$GITHUB_STEP_SUMMARY"
+      - name: Dry run summary
+        if: steps.scope.outputs.changed == 'true' && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.dry_run))
+        run: echo "Validation run only; nothing committed or deployed." >> "$GITHUB_STEP_SUMMARY"
+      - name: Final run status
+        if: always()
+        env:
+          JOB_STATUS: ${{ job.status }}
+        run: |
+          echo "Final job status: $JOB_STATUS" >> "$GITHUB_STEP_SUMMARY"
+          echo "Run: https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" >> "$GITHUB_STEP_SUMMARY"
